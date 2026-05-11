@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ladrillera Josthin Ruiz</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #f0f2f5;
+        }
+
+        header {
+            background: #ffd500;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .search {
+            width: 40%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200');
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #registro-seccion {
+            background: white;
+            padding: 30px;
+            margin: 20px 5%;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .form-registro input {
+            padding: 10px;
+            margin: 5px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .cat {
+            background: rgb(6, 150, 66);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .cat:hover {
+            background: #ffd500;
+            color: #333;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 0 5%;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        button {
+            background: #ffd500;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #carrito {
+            position: sticky;
+            top: 20px;
+            float: right;
+            background: white;
+            padding: 20px;
+            width: 200px;
+            margin-right: 5%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        #whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #25d366;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        #whatsapp-btn:hover {
+            background: #128c7e;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Ladrillera Josthin Ruiz</div>
+        <input class="search" placeholder="Buscar materiales...">
+        <div class="nav-icons">
+            <span style="cursor:pointer" onclick="document.getElementById('email-input').focus()">📩 Suscribirse</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>MATERIALES DE ALTA CALIDAD</h1>
+        <p>Contacto: +57 3168580920</p>
+    </section>
+
+    <section id="registro-seccion">
+        <h3>Regístrate para recibir ofertas en tu correo</h3>
+        <div class="form-registro">
+            <input type="text" id="nombre-usuario" placeholder="Tu Nombre">
+            <input type="email" id="email-input" placeholder="tu@correo.com">
+            <button style="width: 150px;" onclick="enviarRegistro()">Unirme</button>
+        </div>
+        <p id="mensaje-confirmacion" style="color: green; display: none; margin-top: 10px;">¡Gracias! Te enviaremos
+            información pronto.</p>
+    </section>
+
+    <section class="categorias">
+        <div class="cat">Ladrillos</div>
+        <div class="cat">Cemento</div>
+        <div class="cat">Herramientas</div>
+    </section>
+
+    <div id="carrito">
+        <h3>Tu Pedido</h3>
+        <ul id="lista" style="list-style: none; padding: 0; font-size: 14px;"></ul>
+        <hr>
+        <p id="total" style="font-size: 18px; font-weight: bold;">Total: $0</p>
+        <button onclick="enviarPedidoWhatsApp()" style="background: #25d366; color: white; margin-bottom: 10px;">Enviar
+            por WhatsApp</button>
+        <button onclick="enviarPedidoCorreo()" style="background: #e74c3c; color: white;">Enviar por Correo</button>
+    </div>
+
+    <a id="whatsapp-btn" href="https://wa.me/573000000000?text=Hola,%20estoy%20interesado%20en%20sus%20productos"
+        target="_blank" title="Contáctanos por WhatsApp">
+        <svg width="35" height="35" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766 0 1.011.266 1.996.772 2.861l-.816 2.978 3.047-.8c.84.481 1.79.734 2.765.734 3.181 0 5.768-2.586 5.768-5.766s-2.587-5.767-5.768-5.773zm3.172 8.016c-.144.407-.84.772-1.18.816-.307.04-.734.128-2.336-.537-1.926-.8-3.14-2.765-3.235-2.89-.095-.128-.772-1.026-.772-1.954s.482-1.383.655-1.564c.174-.182.378-.228.503-.228.128 0 .254 0 .363.006.118.006.275-.045.419.303.149.36.508 1.238.552 1.328.045.09.072.193.015.308-.057.114-.087.182-.174.284-.087.103-.182.222-.26.313-.087.098-.182.203-.075.385.105.18.468.773 1.006 1.25.694.613 1.272.8 1.453.89.182.09.288.077.397-.045.108-.122.467-.542.593-.728.125-.186.25-.155.416-.095.166.06 1.05.496 1.23.586.18.09.3.136.345.213.045.077.045.45-.098.857z"
+                fill-rule="evenodd" clip-rule="evenodd" />
+            <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.124.553 4.116 1.528 5.845L0 24l6.32-1.614A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm.031 22.046c-1.85 0-3.665-.497-5.253-1.438l-.377-.224-3.906 1.024 1.045-3.805-.246-.39c-1.03-1.637-1.573-3.553-1.573-5.503 0-5.717 4.653-10.37 10.37-10.37 5.716 0 10.369 4.653 10.369 10.37s-4.653 10.37-10.369 10.373z"
+                fill-rule="evenodd" clip-rule="evenodd" />
+        </svg>
+    </a>
+
+    <section class="productos" id="contenedor-productos"></section>
+
+    <a href="https://wa.me/573168580920?text=Hola!%20Me%20interesa%20comprar%20materiales" class="btn-whatsapp"
+        target="_blank">
+        Escríbenos por WhatsApp
+    </a>
+
+    <script>
+        const productos = [
+            { id: 1, nombre: "Ladrillo Macizo", precio: 1200 },
+            { id: 2, nombre: "Bulto Cemento", precio: 25000 },
+            { id: 3, nombre: "Pala Reforzada", precio: 45000 },
+            { id: 4, nombre: "Bloque de Arcilla", precio: 1800 }
+        ];
+
+        let totalCarrito = 0;
+        let productosCarrito = [];
+
+        function cargarProductos() {
+            const contenedor = document.getElementById("contenedor-productos");
+            productos.forEach(prod => {
+                contenedor.innerHTML += `
+                    <div class="card">
+                        <h4>${prod.nombre}</h4>
+                        <p>$${prod.precio}</p>
+                        <button onclick="agregarAlCarrito('${prod.nombre}', ${prod.precio})">Agregar</button>
+                    </div>
+                `;
+            });
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            const lista = document.getElementById("lista");
+            const item = document.createElement("li");
+            item.innerHTML = `<span>${nombre}</span> - <strong>$${precio}</strong>`;
+            lista.appendChild(item);
+
+            productosCarrito.push({ nombre, precio });
+            totalCarrito += precio;
+            document.getElementById("total").innerText = "Total: $" + totalCarrito.toLocaleString();
+        }
+
+        function obtenerTextoPedido() {
+            let texto = "Hola, me gustaría hacer el siguiente pedido:\n\n";
+            productosCarrito.forEach(prod => {
+                texto += `- ${prod.nombre}: $${prod.precio.toLocaleString()}\n`;
+            });
+            texto += `\nTotal: $${totalCarrito.toLocaleString()}`;
+            return texto;
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (productosCarrito.length === 0) {
+                alert("Agrega productos al carrito primero.");
+                return;
+            }
+            const texto = encodeURIComponent(obtenerTextoPedido());
+            const numero = "573168580920"; // Cambia este número por tu número de WhatsApp
+            window.open(`https://wa.me/${numero}?text=${texto}`, "_blank");
+        }
+
+        function enviarPedidoCorreo() {
+            if (productosCarrito.length === 0) {
+                alert("Agrega productos al carrito primero.");
+                return;
+            }
+            const asunto = encodeURIComponent("Nuevo Pedido - Ladrillera El Topacio");
+            const cuerpo = encodeURIComponent(obtenerTextoPedido());
+            const email = "correo@ejemplo.com"; // Cambia este correo por tu correo
+            window.location.href = `mailto:${email}?subject=${asunto}&body=${cuerpo}`;
+        }
+
+        function enviarRegistro() {
+            const nombre = document.getElementById("nombre-usuario").value;
+            const email = document.getElementById("email-input").value;
+
+            if (nombre === "" || email === "") {
+                alert("Por favor completa tus datos");
+                return;
+            }
+
+            console.log("Registrando a:", nombre, "con correo:", email);
+
+            document.getElementById("mensaje-confirmacion").style.display = "block";
+            document.getElementById("nombre-usuario").value = "";
+            document.getElementById("email-input").value = "";
+        }
+
+        window.onload = cargarProductos;
+    </script>
+</body>
+
+</html>
